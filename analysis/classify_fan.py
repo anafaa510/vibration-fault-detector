@@ -30,6 +30,7 @@ def classify(x):
     a, b, c = spec[p-1], spec[p], spec[p+1]
     offset = np.clip(0.5 * (a - c) / (a - 2*b + c), -0.5, 0.5)
     speed = (p + offset) * DF
+    classify.speed = speed
     def level(f):
         i = round(f / DF)
         return spec[i-1:i+2].max()
@@ -49,3 +50,6 @@ for name, amps in CASES.items():
         speed = rng.uniform(20, 60)
         correct += classify(make_signal(speed, amps)) == name
     print(f"{name}: {correct}/100 correct")
+for true_speed in (25, 40, 55):
+    classify(make_signal(true_speed, CASES["Unbalanced"]))
+    print(f"True speed {true_speed} Hz, found {classify.speed:.1f} Hz")
