@@ -1,7 +1,7 @@
 import numpy as np
 
 FS, N = 500, 128          # samples per second, samples per test
-NOISE = 0.02            # sensor noise in g
+NOISE = 0.02          # sensor noise in g
 DF = FS / N               # frequency step of the FFT
 rng = np.random.default_rng(1)
 t = np.arange(N) / FS

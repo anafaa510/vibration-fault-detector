@@ -20,11 +20,12 @@ Tested on simulated data only. Hardware testing is pending.
 At high noise, the program labels most fans as loose, so the
 100 score for loose is misleading there. The vibration values
 are assumed and not measured from a real fan.
-## Speed detection (simulated, noise 0.02 g)
-The program finds the fan speed from the strongest FFT peak.
+## Speed detection (simulated unbalanced fan)
+One trial per speed. Values are the detected speed in Hz.
 
-| True speed (Hz) | Found (Hz) |
-|---|---|
-| 25 | 24.8 |
-| 40 | 39.8 |
-| 55 | 55.0 |
+| Noise (g) | 25 Hz | 40 Hz | 55 Hz |
+|---|---|---|---|
+| 0.02 | 24.8 | 39.8 | 55.0 |
+| 0.1 | 24.8 | 39.7 | 55.1 |
+| 0.2 | 24.7 | 39.7 | 55.2 |
+| 0.4 | 24.6 | 39.4 | 55.4 |
